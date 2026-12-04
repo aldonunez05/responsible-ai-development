@@ -37,6 +37,7 @@ Developers should write their own tests, have AI generate tests, and check that 
 Once the developer understands the code, has reviewed it, and tested it, they may submit a pull request. The description should include what testing you did, an explanation of the changes made, and documentation of which parts of the PR were created with AI assistance. 
 
 **Human Checkpoint:** Can another developer understand what I changed and how I verified it?
+Before requesting review, use the [Code Review Checklist](../guidelines/code-review-checklist.md) to check your understanding of the change, testing, security, and what your reviewer needs to know.
 
 ### 6. Human Review
 
