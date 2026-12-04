@@ -2,6 +2,10 @@
 
 This repository provides a practical guide for using AI coding tools responsibly while being able to maintain software quality, developer understanding, and human accountability.
 
+Starting a GitHub issue? Use the [Human-in-the-Loop Workflow](workflow/human-in-the-loop-workflow.md) to go from understanding the task to merging the change.
+
+Getting a pull request ready for review? Use the [Code Review Checklist](guidelines/code-review-checklist.md) to check what you understand, what you verified, and what your reviewer needs to know.
+
 ## About This Project
 
 In the software industry Artificial intelligence tools are being more and more frequently. Agentic AI coding tools like ChatGPT, Codex, and Copilot  help developers generated tests, write, and debug code. These tools can improve productivity, however they also introduce risks when developers begin over-relying on solutions written by AI without fully understanding the intricacies of how they work.
