@@ -57,11 +57,15 @@ Automated tests are an important part of software development, but passing every
 
 Developers should review the underlying implementation and consider edge cases, security concerns, and alternative approaches.
 
-### 4. Transparency in AI Usage
+### 4. Security and Code Verification
+
+It is very important that you make sure that any AI generated code does not introduce and new vulnerabilities. Developers should learn how to spot these to make sure that their code is safe and secure. 
+
+### 5. Transparency in AI Usage
 
 When working on collaborative projects, developers should document what parts of the project AI tools were used and how. This will allow other members of the team to understand a developers workflow and know which parts of the project require intense review. 
 
-### 5. AI as an Assistant, Not a Replacement
+### 6. AI as an Assistant, Not a Replacement
 
 
 
