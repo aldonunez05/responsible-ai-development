@@ -12,7 +12,7 @@ Each developer on a team is soley responsible for the code they submit whether o
 ### 1. Understanding the Code
 
 - [ ] Can I explain what the code does and why I went with a certain implementation?
-- [ ] Have I personally reviewed all changes an agent made?
+- [ ] Have I reviewed the full diff and pointed my reviewer to a file or method where this PR could affect existing behavior?
 - [ ] Does this code introduce any new bugs?
 
 ### 2. Correctness and Testing
