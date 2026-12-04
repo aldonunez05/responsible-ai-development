@@ -19,7 +19,7 @@ Each developer on a team is soley responsible for the code they submit whether o
 
 - [ ] Does the implementation address all aspects specified in the original GitHub issue?
 - [ ] Have I run the relevant tests and checked the results?
-- [ ] Have I considered all possible edge cases or bugs that automated tests could have missed?
+- [ ] Have I checked one realistic failure path this PR affects and recorded what happened?
 
 ### 3. Security
 
