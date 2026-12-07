@@ -45,7 +45,7 @@ In my CMPSC 156 class we work in development teams and regularly submit pull req
 
 - Developers should ALWAYS be able to explain what their generated code does and why it works.
 
-- Before submitting a PR, developers should review all or most changes made by the agent. 
+- Before submitting a PR for review, developers should personally review the full diff. 
 
 - If the AI generates an unfamiliar approach, developers should take the time to understand them.
 

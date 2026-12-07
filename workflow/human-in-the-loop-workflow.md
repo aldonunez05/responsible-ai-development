@@ -22,15 +22,15 @@ Developers should first decide where AI is useful and where it could lead to pro
 
 ### 3. Review the Generated Code
 
-After AI generates an implementation the developer should personally review the changes. Just because the code looks correct does not necessarily mean that it is appropriate for the project.
+After AI generates an implementation the developer should personally review the changes. Just because the code looks correct does not necessarily mean that it is appropriate for the project. While reviewing the diff, make sure to use the security section of the code review checklist to make sure your code is safe and secure. 
 
 **Human Checkpoint:** Can I understand, explain, and defend the code that was generated?
 
 ### 4. Test and Verify
 
-Developers should write their own tests, have AI generate tests, and check that the program behaves as expected. However even if all of these tests pass, you can not garuntee that the code is up to standard and ready to be merged into a PR. 
+Run all relevant tests and check that the changes meet the requirements in the issue. Check one realistic failure path affected by the change and record what happened. If you use AI to write tests, read the assertions and make sure you can explain what they verify.
 
-**Human Checkpoint:** Have I checked for issues in the code that automated tests may have missed?
+**Human Checkpoint:** Am I able to explain what I tested, what happened, and what still needs to be checked?
 
 ### 5. Submit a Pull Request
 
