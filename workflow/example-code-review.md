@@ -1,5 +1,3 @@
-# Example Code Review: AI-Assisted Development
-## More complex code review will be included in the final draft
 ## Overview
 This section is deticated to deomnstrating how AI-generated code can look correct but still contain problems that developers are responsible for fixing. 
 
@@ -29,8 +27,7 @@ However, there is a problem that might not immediately be noticed.
 
 ## 2. Identifying the Problem
 
-The bug in this implementation is a lack of error handling. If the component recieves a course with invalid information such as 'null or 'undefined' then the program could throw an error or create unexpected behavior. 
-
+If course is null or undefined, the component tries to read course.title and throws an error before it can render.
 
 ## 3. Human Review and Correction
 
@@ -60,11 +57,30 @@ Using my [Code Review Checklist](../guidelines/code-review-checklist.md), the de
 
 - Do I understand how this implementation works?
 - Does the code handle unexpected inputs?
-- Have I tested the component with valid and missing course data?
+- With a valid course, check that the title and description still display. Record what appeared.
+- For the failure path, point the reviewer to the `if (!course)` guard and render `<CourseInfo course={null} />`. Expect “Course information unavailable.” Record what actually appeared and whether rendering threw an error.
 - Could another developer understand and maintain this code?
 
-## Final Takeaway
-Overall, this is a simple example of how AI can sometimes miss the small details that are important in software engineering. The original code could have passed all tests and checks if tests missed proper edge cases. This is a great example of why human review should still be a central part of the development cycle. 
+## Security Review Example — HTTPS in Production
 
+Suppose AI helped write the startup code for an Express app. The PR starts the app with `app.listen(3000)`. When you are reviewing this change, you want to know what happens when a user visits the deployed site over HTTP. The server entry point shows where Express listens. The deployment configuration shows how public requests reach it.
+
+### Applying the Checklist
+
+- **Where to look:** Start at the Express server entry point and trace how public requests reach the app. If a reverse proxy handles HTTPS, check its configuration. If Express uses `trust proxy`, check that the setting matches how the proxy is configured.
+- **What to check:** Open the public HTTP URL in a test deployment where the app is configured to redirect browser traffic to HTTPS.
+- **Expected behavior:** The public HTTP URL redirects to the HTTPS version of the same page before serving the page.
+- **What to record:** Note where HTTPS is enforced, the redirect status code, and the destination URL you observed.
+
+### Example PR Reviewer Handoff
+
+**Reviewer focus:** Start with the server entry point and check where the deployment handles the HTTP-to-HTTPS redirect.
+
+**Verification result:** [After testing, record the status code and redirect destination. If there was no redirect, describe what happened.]
+
+*Inspired by Dawid Moczadło’s [“Insecure HTTP connections”](https://blog.vidocsecurity.com/blog/vibe-coding-security-vulnerabilities#1-insecure-http-connections), Vidoc Security Lab, August 18, 2025. See also [Express behind proxies](https://expressjs.com/en/guide/behind-proxies/).*
+
+## Final Takeaway
+The React example shows why I’d check both the normal case and a realistic failure path. The HTTPS example shows why I’d look at the deployment configuration as part of reviewing a security-sensitive change. In both cases, the PR author should be able to explain what they checked and what they observed.
 
 My intention is not to suggest that AI-generated code is always incorrect but to show why developers should understand and verify their implementations instead of relying entirely on automated testing.
